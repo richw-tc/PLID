@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" width="900" height="180" fill="none">
+  <defs>
+    <!-- 主标题渐变：隐空间紫靛 -> 扩散蓝 -> 像素锐利青 -->
+    <linearGradient id="plidMainGrad" x1="220" y1="35" x2="670" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="35%" stop-color="#4F46E5"/>
+      <stop offset="70%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+
+    <!-- 拖尾残影渐变 -->
+    <linearGradient id="blurTrailGrad" x1="180" y1="90" x2="620" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.3"/>
+    </linearGradient>
+
+    <!-- 顶部高光描边渐变 -->
+    <linearGradient id="specularStroke" x1="250" y1="35" x2="650" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E9D5FF" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#BAE6FD" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#99F6E4" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <!-- 单步整流轨迹光束渐变 -->
+    <linearGradient id="flowBeamGrad" x1="110" y1="90" x2="790" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#6366F1" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#0EA5E9" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 方向性运动模糊滤镜（仅水平方向模糊） -->
+    <filter id="motionBlurFar" x="-20%" y="-10%" width="140%" height="120%">
+      <feGaussianBlur stdDeviation="11 0"/>
+    </filter>
+    <filter id="motionBlurMid" x="-15%" y="-10%" width="130%" height="120%">
+      <feGaussianBlur stdDeviation="5 0"/>
+    </filter>
+    <filter id="motionBlurNear" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2 0"/>
+    </filter>
+
+    <!-- 柔和发光滤镜 -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- 主字母路径复用组（精准等宽几何构造） -->
+    <g id="plidLetters" fill-rule="evenodd">
+      <!-- P -->
+      <path d="M 249 35 H 311 A 34 34 0 0 1 311 103 H 273 V 145 H 249 Z M 273 59 H 311 A 10 10 0 0 1 311 79 H 273 Z"/>
+      <!-- L -->
+      <path d="M 375 35 H 399 V 121 H 463 V 145 H 375 Z"/>
+      <!-- I -->
+      <path d="M 493 35 H 517 V 145 H 493 Z"/>
+      <!-- D -->
+      <path d="M 549 35 H 594 A 55 55 0 0 1 594 145 H 549 Z M 573 59 H 594 A 31 31 0 0 1 594 121 H 573 Z"/>
+    </g>
+  </defs>
+
+  <!-- 1. 背景装饰：左侧模糊运动流线 & 单步整流曲线 -->
+  <g opacity="0.85">
+    <path d="M 110 96 C 240 128, 360 52, 510 88 C 620 114, 700 84, 795 84"
+          stroke="url(#flowBeamGrad)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 135 112 C 260 132, 380 72, 520 98 C 630 118, 705 92, 780 92"
+          stroke="url(#flowBeamGrad)" stroke-width="1" stroke-dasharray="6 6" opacity="0.65"/>
+  </g>
+
+  <!-- 左侧运动模糊速度条（象征模糊输入 x_LQ） -->
+  <g fill="#7C3AED" filter="url(#motionBlurMid)">
+    <rect x="148" y="46" width="54" height="7" rx="3.5" opacity="0.28"/>
+    <rect x="122" y="69" width="76" height="5" rx="2.5" opacity="0.22"/>
+    <rect x="162" y="96" width="42" height="6" rx="3" opacity="0.25"/>
+    <rect x="136" y="124" width="66" height="6" rx="3" opacity="0.20"/>
+  </g>
+
+  <!-- 2. 运动去模糊核心视觉：由模糊残影向右侧清晰字形收敛 -->
+  <use href="#plidLetters" x="-30" y="0" fill="url(#blurTrailGrad)" opacity="0.11" filter="url(#motionBlurFar)"/>
+  <use href="#plidLetters" x="-18" y="0" fill="url(#blurTrailGrad)" opacity="0.19" filter="url(#motionBlurMid)"/>
+  <use href="#plidLetters" x="-8"  y="0" fill="url(#blurTrailGrad)" opacity="0.30" filter="url(#motionBlurNear)"/>
+
+  <!-- 3. 主体清晰艺术字（高保真锐利边缘） -->
+  <use href="#plidLetters" fill="url(#plidMainGrad)"/>
+  <use href="#plidLetters" fill="none" stroke="url(#specularStroke)" stroke-width="1.4"/>
+
+  <!-- 4. 右侧像素空间细化装饰（象征 LPPR 全分辨率像素重建） -->
+  <g>
+    <!-- 微弱 Patch 网格底纹 -->
+    <g stroke="#14B8A6" stroke-width="0.8" opacity="0.22">
+      <rect x="668" y="42" width="16" height="16"/>
+      <rect x="684" y="42" width="16" height="16"/>
+      <rect x="668" y="58" width="16" height="16"/>
+      <rect x="684" y="58" width="16" height="16"/>
+      <rect x="668" y="106" width="16" height="16"/>
+      <rect x="684" y="106" width="16" height="16"/>
+    </g>
+    <!-- 锐利像素块 -->
+    <rect x="668" y="42" width="10" height="10" rx="1.5" fill="#0EA5E9" opacity="0.9"/>
+    <rect x="688" y="52" width="8"  height="8"  rx="1.2" fill="#14B8A6" opacity="0.85"/>
+    <rect x="706" y="40" width="5"  height="5"  rx="1"   fill="#2DD4BF" opacity="0.7"/>
+    <rect x="676" y="78" width="6"  height="6"  rx="1"   fill="#38BDF8" opacity="0.75"/>
+    <rect x="698" y="88" width="9"  height="9"  rx="1.5" fill="#14B8A6" opacity="0.9"/>
+    <rect x="672" y="114" width="11" height="11" rx="1.5" fill="#06B6D4" opacity="0.85"/>
+    <rect x="692" y="128" width="6"  height="6"  rx="1"   fill="#2DD4BF" opacity="0.65"/>
+    <rect x="714" y="108" width="4"  height="4"  rx="0.8" fill="#38BDF8" opacity="0.55"/>
+
+    <!-- 右上角清晰度星芒（象征 High-Fidelity Sharpness） -->
+    <path d="M 730 58 L 732.5 65.5 L 740 68 L 732.5 70.5 L 730 78 L 727.5 70.5 L 720 68 L 727.5 65.5 Z"
+          fill="#2DD4BF" filter="url(#softGlow)"/>
+  </g>
+</svg>
